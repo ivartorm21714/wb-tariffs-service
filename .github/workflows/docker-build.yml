@@ -1,0 +1,17 @@
+name: docker build
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: build app image
+        run: docker build -t wb-tariffs-service .

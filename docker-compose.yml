@@ -1,0 +1,36 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    depends_on:
+      - db
+    environment:
+      NODE_ENV: development
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: postgres
+      WB_API_TOKEN: ${WB_API_TOKEN}
+      WB_API_BASE_URL: ${WB_API_BASE_URL}
+      GOOGLE_SHEETS_IDS: ${GOOGLE_SHEETS_IDS}
+      GOOGLE_APPLICATION_CREDENTIALS: /app/config/google-credentials.json
+      TARIFFS_SCHEDULE_CRON: ${TARIFFS_SCHEDULE_CRON}
+    volumes:
+      - ./config:/app/config:ro
+    restart: unless-stopped
+
+volumes:
+  db-data:
